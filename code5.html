@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+
+<html class="light" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>أودو للخدمات اللوجستية | لوحة مراجعة الطلبات</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        img, svg, video, canvas, iframe {
+            max-width: 100%;
+            height: auto;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(229, 231, 235, 0.5);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d3e4fe;
+            border-radius: 10px;
+        }
+        .active-glow {
+            box-shadow: 0 0 15px rgba(37, 99, 235, 0.2);
+        }
+        .table-scroll {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .table-scroll > table {
+            min-width: 640px;
+        }
+        @media (max-width: 1200px) {
+            header {
+                padding-left: 20px !important;
+                padding-right: 20px !important;
+            }
+            main {
+                padding-right: 16rem !important;
+            }
+        }
+        @media (max-width: 992px) {
+            aside {
+                width: 14rem !important;
+            }
+            header {
+                right: 14rem !important;
+                padding-left: 16px !important;
+                padding-right: 16px !important;
+            }
+            main {
+                padding-right: 14rem !important;
+                padding-left: 16px !important;
+            }
+        }
+        @media (max-width: 768px) {
+            body {
+                overflow-y: auto !important;
+            }
+            aside {
+                position: sticky !important;
+                top: 0 !important;
+                right: auto !important;
+                width: 100% !important;
+                height: auto !important;
+                padding: 12px 14px !important;
+                border-left: 0 !important;
+                border-bottom: 1px solid rgba(195, 198, 215, 0.35) !important;
+            }
+            aside nav {
+                display: flex !important;
+                gap: 8px;
+                padding: 0 2px 4px;
+                overflow-x: auto;
+                white-space: nowrap;
+                scrollbar-width: none;
+            }
+            aside nav::-webkit-scrollbar {
+                display: none;
+            }
+            aside nav a {
+                flex: 0 0 auto;
+                border-left-width: 0 !important;
+                border-radius: 999px !important;
+                padding: 10px 14px !important;
+                background: rgba(229, 238, 255, 0.8);
+            }
+            aside > div:first-child {
+                margin-bottom: 14px !important;
+            }
+            header {
+                position: static !important;
+                right: auto !important;
+                left: auto !important;
+                height: auto !important;
+                padding: 14px !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 12px !important;
+            }
+            header .flex-1,
+            header .w-96,
+            header .max-w-full {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+            main {
+                padding: 16px !important;
+                height: auto !important;
+                overflow: visible !important;
+            }
+            main.pr-64 {
+                padding-right: 16px !important;
+            }
+            main [class*="grid-cols-12"],
+            main [class*="grid-cols-4"],
+            main [class*="grid-cols-3"],
+            main [class*="grid-cols-2"] {
+                grid-template-columns: minmax(0, 1fr) !important;
+            }
+            main [class*="col-span-"] {
+                grid-column: span 1 / span 1 !important;
+            }
+            main .flex.items-end.justify-between,
+            main .flex.justify-between {
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 12px !important;
+            }
+            main button,
+            main .glass-card,
+            main .rounded-\[24px\] {
+                max-width: 100%;
+            }
+        }
+        @media (max-width: 576px) {
+            aside h1 {
+                font-size: 1.35rem !important;
+            }
+            header span.font-title-md {
+                font-size: 1rem !important;
+            }
+            main .p-8,
+            main .p-6 {
+                padding: 16px !important;
+            }
+            main .text-headline-lg {
+                font-size: 1.5rem !important;
+                line-height: 2rem !important;
+            }
+        }
+        @media (max-width: 430px) {
+            aside,
+            header,
+            main {
+                padding-left: 12px !important;
+                padding-right: 12px !important;
+            }
+            aside nav a {
+                font-size: 12px !important;
+            }
+        }
+        @media (max-width: 390px) {
+            header input {
+                font-size: 13px !important;
+            }
+            main .gap-6 {
+                gap: 12px !important;
+            }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#e5eeff",
+                        "on-primary": "#ffffff",
+                        "on-background": "#0b1c30",
+                        "on-secondary-fixed-variant": "#004c6e",
+                        "secondary-fixed-dim": "#89ceff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface-tint": "#0053db",
+                        "surface-bright": "#f8f9ff",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#dbe1ff",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#cbdbf5",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-secondary-container": "#004666",
+                        "tertiary-fixed": "#e0e3e5",
+                        "on-tertiary-container": "#eff1f3",
+                        "surface-container-highest": "#d3e4fe",
+                        "inverse-primary": "#b4c5ff",
+                        "surface-container-high": "#dce9ff",
+                        "secondary-fixed": "#c9e6ff",
+                        "primary": "#004ac6",
+                        "surface-variant": "#d3e4fe",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#2563eb",
+                        "outline-variant": "#c3c6d7",
+                        "surface": "#f8f9ff",
+                        "outline": "#737686",
+                        "surface-container-low": "#eff4ff",
+                        "on-tertiary-fixed": "#191c1e",
+                        "tertiary-container": "#6b6e70",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-primary-container": "#eeefff",
+                        "secondary": "#006591",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "inverse-surface": "#213145",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#39b8fd",
+                        "on-secondary-fixed": "#001e2f",
+                        "tertiary": "#525657",
+                        "on-surface": "#0b1c30",
+                        "on-primary-fixed": "#00174b",
+                        "on-surface-variant": "#434655",
+                        "background": "#f8f9ff",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "fontFamily": {
+                        "mono-data": ["Geist"],
+                        "display-lg": ["Cairo"],
+                        "body-md": ["Cairo"],
+                        "label-sm": ["Cairo"],
+                        "title-md": ["Cairo"],
+                        "headline-lg": ["Cairo"]
+                    },
+                    "fontSize": {
+                        "mono-data": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "title-md": ["18px", {"lineHeight": "28px", "fontWeight": "500"}],
+                        "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden">
+<!-- SideNavBar Shell (Right Aligned) -->
+<aside class="h-screen w-64 fixed right-0 top-0 bg-surface-container-low/80 backdrop-blur-xl border-l border-outline-variant/30 shadow-sm flex flex-col py-6 z-50">
+<div class="px-6 mb-10">
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary">أودو للخدمات</h1>
+<p class="text-on-surface-variant/70 text-label-sm uppercase tracking-widest mt-1">لوحة الإدارة</p>
+</div>
+<nav class="flex-1 space-y-1 px-3">
+<!-- Active Tab: Dashboard -->
+<a class="flex items-center gap-3 px-4 py-3 text-primary font-bold border-l-4 border-primary bg-primary-container/10 transition-transform scale-101 active:scale-95 group" href="code5.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-md text-body-md">لوحة التحكم</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant/50 hover:text-primary transition-colors duration-200" href="code3.html">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="font-body-md text-body-md">الطلبات</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant/50 hover:text-primary transition-colors duration-200" href="code3.html">
+<span class="material-symbols-outlined" data-icon="rate_review">rate_review</span>
+<span class="font-body-md text-body-md">المراجعات</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant/50 hover:text-primary transition-colors duration-200" href="code.html">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-body-md text-body-md">المستخدمين</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant/50 hover:text-primary transition-colors duration-200" href="code2.html">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-body-md text-body-md">التقارير</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant/50 hover:text-primary transition-colors duration-200" href="index.html">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-md text-body-md">الإعدادات</span>
+</a>
+</nav>
+<div class="mt-auto px-6 pt-6 border-t border-outline-variant/20">
+<div class="flex items-center gap-3 p-2 rounded-xl bg-surface-container-high/40">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary-container flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a logistics administrator in a modern office environment. The lighting is soft and natural, with a clean, high-end corporate aesthetic using a blue and white color palette. The individual appears focused and authoritative, representing enterprise leadership." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtugrdsfqSuCehRQG0OuyOJPoIJExlguH7Ck6SpjN704YGBDqvvBUwDmaWPfLvoT3jbGnkmveN0IanLQh1cyP7xKMLIDT4Hdl2plCWN2vzyb4LoXwX9NNKJez43p4tlHbl0K6Db7jrLI0A_AHkSEYj4Lk1PI5eaCdRbJY4JsDJcqcBzLCNthawsnL5SmUp92-FeiD9deHXWp0NmHf0zgrCU_lBTNEiBkwZiOtECXK_aMpFTuwRCJkA6-aR5xSSF13Ryu9KP-7l1-po"/>
+</div>
+<div>
+<p class="text-label-sm font-bold text-on-surface">مسؤول النظام</p>
+<p class="text-[10px] text-on-surface-variant uppercase">مدير عام</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopNavBar Shell (Flipped) -->
+<header class="fixed top-0 left-0 right-64 h-16 bg-surface/70 backdrop-blur-md border-b border-outline-variant/20 flex items-center justify-between px-8 z-40">
+<div class="flex items-center gap-6 flex-1">
+<span class="font-title-md text-title-md text-primary font-black uppercase tracking-tight">نظام مراجعة الطلبات</span>
+<div class="relative w-96 max-w-full">
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full h-10 pr-10 pl-4 bg-surface-container-low border border-outline-variant/30 rounded-full focus:ring-2 focus:ring-primary/50 outline-none font-body-md transition-all text-right" placeholder="البحث عن الطلبات، الأرقام التسلسلية..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high/50 text-on-surface-variant transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high/50 text-on-surface-variant transition-all">
+<span class="material-symbols-outlined" data-icon="contrast">contrast</span>
+</button>
+<div class="h-8 w-px bg-outline-variant/30 mx-2"></div>
+<div class="flex items-center gap-2">
+<div class="text-left hidden sm:block">
+<p class="text-label-sm font-bold text-on-surface leading-tight">سارة جنكينز</p>
+<p class="text-[11px] text-primary">مدير اللوجستيات</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas (Right padding for sidebar) -->
+<main class="pr-64 pt-16 h-screen overflow-y-auto bg-surface-bright">
+<div class="p-8 max-w-[1600px] mx-auto space-y-8">
+<!-- Page Header -->
+<div class="flex items-end justify-between">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">نظرة عامة على لوحة التحكم</h2>
+<p class="text-on-surface-variant mt-1">تحليلات اللوجستيات الفورية وحالة قائمة الطلبات.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 bg-surface-container border border-outline-variant/30 rounded-xl text-primary font-bold text-body-md hover:bg-surface-container-high transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                    تصدير التقرير
+                </button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-xl font-bold text-body-md shadow-lg shadow-primary/20 hover:bg-primary-container transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    مراجعة جديدة
+                </button>
+</div>
+</div>
+<!-- Key Metric Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Total Orders -->
+<div class="glass-card p-6 rounded-[24px] group hover:scale-[1.01] transition-transform duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-2xl bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[28px]">inventory_2</span>
+</div>
+<span class="text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full text-label-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                        +١٢٪
+                    </span>
+</div>
+<p class="text-on-surface-variant text-label-sm uppercase tracking-wide">إجمالي الطلبات</p>
+<h3 class="text-headline-lg font-black text-on-surface mt-1">١,٢٨٤</h3>
+</div>
+<!-- Pending Reviews -->
+<div class="glass-card p-6 rounded-[24px] border-sky-100 group hover:scale-[1.01] transition-transform duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-2xl bg-sky-100 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[28px]">pending_actions</span>
+</div>
+<span class="text-secondary bg-sky-50 px-2 py-1 rounded-full text-label-sm font-bold">مطلوب إجراء</span>
+</div>
+<p class="text-on-surface-variant text-label-sm uppercase tracking-wide">الطلبات قيد المراجعة</p>
+<h3 class="text-headline-lg font-black text-on-surface mt-1">٤٢</h3>
+</div>
+<!-- Approved Orders -->
+<div class="glass-card p-6 rounded-[24px] border-emerald-100 group hover:scale-[1.01] transition-transform duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-2xl bg-emerald-100 flex items-center justify-center text-emerald-700">
+<span class="material-symbols-outlined text-[28px]">check_circle</span>
+</div>
+<span class="text-emerald-700 bg-emerald-50 px-2 py-1 rounded-full text-label-sm font-bold">٩٢٪ اعتماد</span>
+</div>
+<p class="text-on-surface-variant text-label-sm uppercase tracking-wide">الطلبات المعتمدة</p>
+<h3 class="text-headline-lg font-black text-on-surface mt-1">١,١٥٠</h3>
+</div>
+<!-- Rejected Orders -->
+<div class="glass-card p-6 rounded-[24px] border-rose-100 group hover:scale-[1.01] transition-transform duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-2xl bg-rose-100 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[28px]">cancel</span>
+</div>
+<span class="text-error bg-rose-50 px-2 py-1 rounded-full text-label-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_down</span>
+                        -٤٪
+                    </span>
+</div>
+<p class="text-on-surface-variant text-label-sm uppercase tracking-wide">الطلبات المرفوضة</p>
+<h3 class="text-headline-lg font-black text-on-surface mt-1">٩٢</h3>
+</div>
+</div>
+<!-- Main Section: Charts & Stats -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Weekly Statistics Chart (Mirrored bars) -->
+<div class="col-span-12 lg:col-span-8 glass-card rounded-[24px] p-6 relative overflow-hidden">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h4 class="font-title-md text-title-md text-on-surface">إحصائيات المراجعة الأسبوعية</h4>
+<p class="text-on-surface-variant text-body-md">تحليل مقارن لمخرجات المراجعة لكل يوم.</p>
+</div>
+<select class="bg-surface-container-low border-outline-variant/30 rounded-lg text-label-sm font-bold focus:ring-primary outline-none py-1.5 px-3">
+<option>آخر ٧ أيام</option>
+<option>آخر ٣٠ يوم</option>
+</select>
+</div>
+<div class="h-[320px] w-full flex items-end justify-between px-4 pb-8 relative">
+<div class="absolute inset-x-0 bottom-8 h-px bg-outline-variant/10"></div>
+<div class="absolute inset-x-0 bottom-24 h-px bg-outline-variant/10"></div>
+<div class="absolute inset-x-0 bottom-40 h-px bg-outline-variant/10"></div>
+<div class="absolute inset-x-0 bottom-56 h-px bg-outline-variant/10"></div>
+<!-- Bars are naturally ordered by flex direction in RTL -->
+<div class="flex-1 flex flex-col items-center group relative">
+<div class="w-12 bg-primary/20 rounded-t-lg relative flex items-end h-[120px] group-hover:bg-primary/40 transition-all">
+<div class="w-full bg-primary h-[80%] rounded-t-lg"></div>
+</div>
+<span class="mt-4 text-label-sm text-outline">الأحد</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-12 bg-primary/20 rounded-t-lg relative flex items-end h-[160px] group-hover:bg-primary/40 transition-all">
+<div class="w-full bg-primary h-[70%] rounded-t-lg"></div>
+</div>
+<span class="mt-4 text-label-sm text-outline">الاثنين</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-12 bg-primary/20 rounded-t-lg relative flex items-end h-[210px] group-hover:bg-primary/40 transition-all">
+<div class="w-full bg-primary h-[85%] rounded-t-lg"></div>
+</div>
+<span class="mt-4 text-label-sm text-outline">الثلاثاء</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-12 bg-primary/20 rounded-t-lg relative flex items-end h-[180px] group-hover:bg-primary/40 transition-all">
+<div class="w-full bg-primary h-[60%] rounded-t-lg"></div>
+</div>
+<span class="mt-4 text-label-sm text-outline">الأربعاء</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-12 bg-primary/20 rounded-t-lg relative flex items-end h-[240px] group-hover:bg-primary/40 transition-all">
+<div class="w-full bg-primary h-[90%] rounded-t-lg"></div>
+</div>
+<span class="mt-4 text-label-sm text-outline">الخميس</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-12 bg-primary/20 rounded-t-lg relative flex items-end h-[140px] group-hover:bg-primary/40 transition-all">
+<div class="w-full bg-primary h-[40%] rounded-t-lg"></div>
+</div>
+<span class="mt-4 text-label-sm text-outline">الجمعة</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-12 bg-primary/20 rounded-t-lg relative flex items-end h-[90px] group-hover:bg-primary/40 transition-all">
+<div class="w-full bg-primary h-[30%] rounded-t-lg"></div>
+</div>
+<span class="mt-4 text-label-sm text-outline">السبت</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Secondary Stats -->
+<div class="col-span-12 lg:col-span-4 space-y-6">
+<!-- Approval Rate Donut -->
+<div class="glass-card rounded-[24px] p-6 text-center">
+<h4 class="font-title-md text-title-md text-on-surface mb-6">معدل الاعتماد الإجمالي</h4>
+<div class="relative w-48 h-48 mx-auto flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-high" cx="96" cy="96" fill="transparent" r="80" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-primary" cx="96" cy="96" fill="transparent" r="80" stroke="currentColor" stroke-dasharray="502.6" stroke-dashoffset="40" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-headline-lg font-black text-on-surface">٩٢.٤٪</span>
+<span class="text-label-sm text-on-surface-variant font-bold uppercase tracking-widest">الكفاءة</span>
+</div>
+</div>
+<div class="mt-6 flex justify-center gap-6">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="text-label-sm text-on-surface-variant">معتمد</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-surface-container-high"></div>
+<span class="text-label-sm text-on-surface-variant">مرفوض</span>
+</div>
+</div>
+</div>
+<!-- Small Stat Cards Row -->
+<div class="grid grid-cols-2 gap-6">
+<div class="glass-card p-5 rounded-[24px]">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">badge</span>
+</div>
+<span class="text-on-surface-variant text-[11px] font-bold uppercase">المراجعين</span>
+</div>
+<h5 class="text-title-md font-bold text-on-surface">٨ نشطون</h5>
+</div>
+<div class="glass-card p-5 rounded-[24px]">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">history</span>
+</div>
+<span class="text-on-surface-variant text-[11px] font-bold uppercase">اليوم</span>
+</div>
+<h5 class="text-title-md font-bold text-on-surface">٥٦ مراجعة</h5>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Section: Recent Activity -->
+<div class="glass-card rounded-[24px] p-8">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h4 class="font-title-md text-title-md text-on-surface">سجل النشاط الأخير</h4>
+<p class="text-on-surface-variant">سجل التدقيق المباشر لاعتمادات النظام والرفض.</p>
+</div>
+<button class="text-primary font-bold text-label-sm hover:underline">عرض كافة السجلات</button>
+</div>
+<div class="space-y-8 relative before:absolute before:right-[19px] before:top-2 before:bottom-2 before:w-px before:bg-outline-variant/30">
+<!-- Timeline Item 1 -->
+<div class="relative pr-12 flex items-start justify-between group">
+<div class="absolute right-0 top-0 w-10 h-10 rounded-full bg-emerald-100 border-4 border-surface-bright flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-[18px] text-emerald-700">done</span>
+</div>
+<div>
+<p class="text-on-surface font-bold">تم اعتماد الطلب #LX-9402</p>
+<p class="text-body-md text-on-surface-variant mt-1">قام المراجع <span class="font-bold text-on-surface">ماركوس ثورن</span> بالتحقق من الامتثال اللوجستي للشحنة المتجهة إلى برلين.</p>
+<span class="text-label-sm text-outline mt-2 block">منذ دقيقتين</span>
+</div>
+<div class="hidden sm:block">
+<span class="bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full text-label-sm font-bold">أولوية عالية</span>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative pr-12 flex items-start justify-between group">
+<div class="absolute right-0 top-0 w-10 h-10 rounded-full bg-rose-100 border-4 border-surface-bright flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-[18px] text-error">close</span>
+</div>
+<div>
+<p class="text-on-surface font-bold">تم رفض/تحديد الطلب #LX-9388</p>
+<p class="text-body-md text-on-surface-variant mt-1">وثائق غير مكتملة للتعامل مع المواد الخطرة في المنطقة C-4.</p>
+<span class="text-label-sm text-outline mt-2 block">منذ ٤٥ دقيقة</span>
+</div>
+<div class="hidden sm:block">
+<span class="bg-rose-50 text-error px-3 py-1 rounded-full text-label-sm font-bold">تنبيه أمني</span>
+</div>
+</div>
+<!-- Timeline Item 3 -->
+<div class="relative pr-12 flex items-start justify-between group">
+<div class="absolute right-0 top-0 w-10 h-10 rounded-full bg-sky-100 border-4 border-surface-bright flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-[18px] text-secondary">update</span>
+</div>
+<div>
+<p class="text-on-surface font-bold">تعيين مراجعة: طلب #LX-9410</p>
+<p class="text-body-md text-on-surface-variant mt-1">طلب كبير جديد من <span class="font-bold text-on-surface">إنتركونتيننتال لوج</span> بانتظار التحقق.</p>
+<span class="text-label-sm text-outline mt-2 block">منذ ساعة</span>
+</div>
+<div class="hidden sm:block">
+<span class="bg-sky-50 text-secondary px-3 py-1 rounded-full text-label-sm font-bold">قياسي</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('table').forEach((table) => {
+            if (table.parentElement && !table.parentElement.classList.contains('table-scroll')) {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'table-scroll';
+                table.parentNode.insertBefore(wrapper, table);
+                wrapper.appendChild(table);
+            }
+        });
+    });
+
+    // Simple Micro-interaction: Sidebar highlight tracking (Adapted for RTL)
+    document.querySelectorAll('nav a').forEach(item => {
+        item.addEventListener('mouseenter', () => {
+            if(!item.classList.contains('text-primary')) {
+                item.style.transform = 'translateX(-4px)';
+            }
+        });
+        item.addEventListener('mouseleave', () => {
+            item.style.transform = 'translateX(0)';
+        });
+    });
+
+    // Search Bar Glow Effect
+    const searchInput = document.querySelector('input[type="text"]');
+    searchInput.addEventListener('focus', () => {
+        searchInput.parentElement.classList.add('active-glow');
+    });
+    searchInput.addEventListener('blur', () => {
+        searchInput.parentElement.classList.remove('active-glow');
+    });
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const navLinks = document.querySelectorAll('aside nav a');
+        const targets = ['code5.html', 'code3.html', 'code3.html', 'code.html', 'code2.html', 'index.html'];
+        navLinks.forEach((link, index) => {
+            if (targets[index]) link.setAttribute('href', targets[index]);
+        });
+    });
+</script>
+</body></html>

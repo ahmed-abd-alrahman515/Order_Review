@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+
+<html class="light" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>إدارة المستخدمين | أودو للخدمات اللوجستية</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Cairo', 'Inter', sans-serif;
+        }
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        img, svg, video, canvas, iframe {
+            max-width: 100%;
+            height: auto;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .sidebar-glass {
+            background: rgba(239, 244, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Mirror icons that indicate direction */
+        [dir="rtl"] .mirror-rtl {
+            transform: scaleX(-1);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d3e4fe;
+            border-radius: 10px;
+        }
+        .table-scroll {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .table-scroll > table {
+            min-width: 700px;
+        }
+        @media (max-width: 1200px) {
+            header {
+                padding-left: 20px !important;
+                padding-right: 20px !important;
+            }
+            main {
+                padding-left: 20px !important;
+                padding-right: 20px !important;
+            }
+        }
+        @media (max-width: 992px) {
+            aside {
+                width: 14rem !important;
+            }
+            header {
+                right: 14rem !important;
+            }
+            main {
+                margin-right: 14rem !important;
+            }
+        }
+        @media (max-width: 768px) {
+            body {
+                overflow-y: auto !important;
+            }
+            .flex.min-h-screen {
+                display: block !important;
+            }
+            aside {
+                position: sticky !important;
+                top: 0 !important;
+                right: auto !important;
+                width: 100% !important;
+                height: auto !important;
+                padding: 12px 14px !important;
+                border-left: 0 !important;
+                border-bottom: 1px solid rgba(195, 198, 215, 0.35) !important;
+            }
+            aside nav {
+                display: flex !important;
+                gap: 8px;
+                overflow-x: auto;
+                white-space: nowrap;
+                scrollbar-width: none;
+            }
+            aside nav::-webkit-scrollbar {
+                display: none;
+            }
+            aside nav a {
+                flex: 0 0 auto;
+                padding: 10px 14px !important;
+                border-left-width: 0 !important;
+                border-radius: 999px !important;
+                background: rgba(229, 238, 255, 0.85);
+            }
+            header {
+                position: static !important;
+                right: auto !important;
+                left: auto !important;
+                height: auto !important;
+                padding: 14px !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 12px !important;
+            }
+            header > div,
+            header .w-64 {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+            main {
+                margin-right: 0 !important;
+                min-height: auto !important;
+                overflow: visible !important;
+                padding: 16px !important;
+            }
+            main [class*="grid-cols-4"],
+            main [class*="grid-cols-2"] {
+                grid-template-columns: minmax(0, 1fr) !important;
+            }
+            main .md\:col-span-2 {
+                grid-column: span 1 / span 1 !important;
+            }
+            main .flex.items-center.justify-between,
+            main .flex.items-center.space-x-4,
+            main .flex.items-center.space-x-3 {
+                flex-wrap: wrap !important;
+            }
+            main section,
+            main .glass-panel,
+            main .rounded-\[24px\] {
+                max-width: 100%;
+            }
+        }
+        @media (max-width: 576px) {
+            aside h1 {
+                font-size: 1.3rem !important;
+            }
+            header .w-64,
+            header input {
+                width: 100% !important;
+            }
+            main .p-6 {
+                padding: 16px !important;
+            }
+            .text-headline-lg {
+                font-size: 1.45rem !important;
+                line-height: 1.95rem !important;
+            }
+        }
+        @media (max-width: 430px) {
+            aside,
+            header,
+            main {
+                padding-left: 12px !important;
+                padding-right: 12px !important;
+            }
+            aside nav a {
+                font-size: 12px !important;
+            }
+        }
+        @media (max-width: 390px) {
+            main .gap-6 {
+                gap: 12px !important;
+            }
+            header button,
+            main button {
+                width: 100%;
+                justify-content: center !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md overflow-hidden">
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#e5eeff",
+                        "on-primary": "#ffffff",
+                        "on-background": "#0b1c30",
+                        "on-secondary-fixed-variant": "#004c6e",
+                        "secondary-fixed-dim": "#89ceff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface-tint": "#0053db",
+                        "surface-bright": "#f8f9ff",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#dbe1ff",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#cbdbf5",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-secondary-container": "#004666",
+                        "tertiary-fixed": "#e0e3e5",
+                        "on-tertiary-container": "#eff1f3",
+                        "surface-container-highest": "#d3e4fe",
+                        "inverse-primary": "#b4c5ff",
+                        "surface-container-high": "#dce9ff",
+                        "secondary-fixed": "#c9e6ff",
+                        "primary": "#004ac6",
+                        "surface-variant": "#d3e4fe",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#2563eb",
+                        "outline-variant": "#c3c6d7",
+                        "surface": "#f8f9ff",
+                        "outline": "#737686",
+                        "surface-container-low": "#eff4ff",
+                        "on-tertiary-fixed": "#191c1e",
+                        "tertiary-container": "#6b6e70",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-primary-container": "#eeefff",
+                        "secondary": "#006591",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "inverse-surface": "#213145",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#39b8fd",
+                        "on-secondary-fixed": "#001e2f",
+                        "tertiary": "#525657",
+                        "on-surface": "#0b1c30",
+                        "on-primary-fixed": "#00174b",
+                        "on-surface-variant": "#434655",
+                        "background": "#f8f9ff",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "fontFamily": {
+                        "mono-data": ["Geist"],
+                        "display-lg": ["Cairo", "Inter"],
+                        "body-md": ["Cairo", "Inter"],
+                        "label-sm": ["Cairo", "Geist"],
+                        "title-md": ["Cairo", "Inter"],
+                        "headline-lg": ["Cairo", "Inter"]
+                    },
+                    "fontSize": {
+                        "mono-data": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "title-md": ["18px", {"lineHeight": "28px", "fontWeight": "500"}],
+                        "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<div class="flex min-h-screen overflow-hidden">
+<!-- SideNavBar (Right for RTL) -->
+<aside class="h-screen w-64 fixed right-0 top-0 bg-surface-container-low/80 backdrop-blur-xl border-l border-outline-variant/30 shadow-sm flex flex-col py-6 z-50">
+<div class="px-6 mb-10 text-right">
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary">أودو لوجستيكس</h1>
+<p class="text-on-surface-variant text-label-sm font-label-sm opacity-70">لوحة تحكم المسؤول</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center px-6 py-3 space-x-3 space-x-reverse text-on-surface-variant hover:bg-surface-variant/50 transition-colors duration-200" href="code5.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md text-body-md">لوحة التحكم</span>
+</a>
+<a class="flex items-center px-6 py-3 space-x-3 space-x-reverse text-on-surface-variant hover:bg-surface-variant/50 transition-colors duration-200" href="code3.html">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-body-md text-body-md">الطلبات</span>
+</a>
+<a class="flex items-center px-6 py-3 space-x-3 space-x-reverse text-on-surface-variant hover:bg-surface-variant/50 transition-colors duration-200" href="code3.html">
+<span class="material-symbols-outlined">rate_review</span>
+<span class="font-body-md text-body-md">المراجعات</span>
+</a>
+<a class="flex items-center px-6 py-3 space-x-3 space-x-reverse text-primary font-bold border-l-4 border-primary bg-primary-container/10 transition-colors duration-200" href="code.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-body-md text-body-md">المستخدمون</span>
+</a>
+<a class="flex items-center px-6 py-3 space-x-3 space-x-reverse text-on-surface-variant hover:bg-surface-variant/50 transition-colors duration-200" href="code2.html">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-md text-body-md">التقارير</span>
+</a>
+<a class="flex items-center px-6 py-3 space-x-3 space-x-reverse text-on-surface-variant hover:bg-surface-variant/50 transition-colors duration-200" href="index.html">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">الإعدادات</span>
+</a>
+</nav>
+<div class="mt-auto px-6 pt-6 border-t border-outline-variant/20">
+<div class="flex items-center space-x-3 space-x-reverse">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/20">
+<img class="w-full h-full object-cover" data-alt="Admin portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtRjCnGGIb-1PW0RsoR6HBw-wksRkf4eaV066mZkCUZbz-FUH9WF3xBk1VoC_a9c117MdXB9RLJC38OcZFmklpPIqTHaJMU83I5ZscIreYNoNBsbAkSJ3TGJvogbPhgKQwjM7Js8svALb3K2YIA_-URwIg4QOvY916IPdLz-pQprHGsmUiJO36eQN7_R8gDYAGKwEu41BBB-_YAgUUYdV-UsfkAtvALAlbSC1YKNwdiViZv0wyq05tpg2cz5oN6HcN5MNjc0DKQ6zg"/>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-on-surface font-bold text-body-md truncate">أدمن أليكس</p>
+<p class="text-on-surface-variant text-label-sm font-label-sm truncate">مسؤول النظام</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas (Left for RTL) -->
+<main class="flex-1 mr-64 min-h-screen overflow-y-auto">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 right-64 h-16 bg-surface/70 backdrop-blur-md border-b border-outline-variant/20 flex items-center justify-between px-8 z-40">
+<div class="flex items-center space-x-4 space-x-reverse">
+<h2 class="font-headline-lg text-title-md font-black text-primary">نظام مراجعة الطلبات</h2>
+<div class="h-8 w-px bg-outline-variant/50"></div>
+<div class="relative group focus-within:ring-2 focus-within:ring-primary/50 rounded-full transition-all">
+<span class="absolute right-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline text-[20px]">search</span>
+<input class="bg-surface-container-low border-none rounded-full py-1.5 pr-10 pl-4 w-64 text-body-md focus:ring-0 placeholder:text-outline/70 text-right" placeholder="بحث عن مراجعين..." type="text"/>
+</div>
+</div>
+<div class="flex items-center space-x-4 space-x-reverse">
+<button class="p-2 hover:bg-surface-container-high/50 rounded-full transition-all text-on-surface-variant">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 hover:bg-surface-container-high/50 rounded-full transition-all text-on-surface-variant">
+<span class="material-symbols-outlined">contrast</span>
+</button>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-bold text-body-md flex items-center space-x-2 space-x-reverse shadow-sm hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+<span>إضافة مراجع جديد</span>
+</button>
+</div>
+</header>
+<!-- Dashboard Body -->
+<div class="pt-24 px-8 pb-12 space-y-8 max-w-7xl mx-auto">
+<!-- Performance Stats Section -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="md:col-span-1 p-6 rounded-[24px] glass-panel border border-slate-200 shadow-sm hover:scale-[1.01] transition-transform text-right">
+<div class="flex justify-between items-start mb-4">
+<span class="p-2 rounded-xl bg-primary-container/10 text-primary">
+<span class="material-symbols-outlined">timer</span>
+</span>
+<span class="text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full text-label-sm" dir="ltr">-12%</span>
+</div>
+<p class="text-on-surface-variant text-label-sm font-label-sm uppercase tracking-wider">متوسط وقت المراجعة</p>
+<h3 class="font-headline-lg text-headline-lg mt-1">٤.٢ <span class="text-title-md font-normal text-outline">دقيقة</span></h3>
+</div>
+<div class="md:col-span-1 p-6 rounded-[24px] glass-panel border border-slate-200 shadow-sm hover:scale-[1.01] transition-transform text-right">
+<div class="flex justify-between items-start mb-4">
+<span class="p-2 rounded-xl bg-secondary-container/10 text-secondary">
+<span class="material-symbols-outlined">check_circle</span>
+</span>
+<span class="text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full text-label-sm">٨٨٪</span>
+</div>
+<p class="text-on-surface-variant text-label-sm font-label-sm uppercase tracking-wider">نسبة الاعتماد</p>
+<h3 class="font-headline-lg text-headline-lg mt-1" dir="ltr">١٢:١ <span class="text-title-md font-normal text-outline">مقابل الرفض</span></h3>
+</div>
+<div class="md:col-span-2 relative overflow-hidden p-6 rounded-[24px] glass-panel border border-slate-200 shadow-sm group text-right">
+<div class="absolute top-0 left-0 p-4">
+<span class="material-symbols-outlined text-outline/20 text-6xl rotate-[-12deg] mirror-rtl">trending_up</span>
+</div>
+<div class="relative z-10">
+<p class="text-on-surface-variant text-label-sm font-label-sm uppercase tracking-wider">إنتاجية النظام</p>
+<h3 class="font-headline-lg text-headline-lg mt-1">١,٢٨٤ <span class="text-title-md font-normal text-outline">مراجعة / أسبوع</span></h3>
+<div class="mt-4 flex space-x-1 space-x-reverse h-8 items-end">
+<div class="w-full bg-primary/20 rounded-t-sm h-[40%]"></div>
+<div class="w-full bg-primary/20 rounded-t-sm h-[60%]"></div>
+<div class="w-full bg-primary/20 rounded-t-sm h-[80%]"></div>
+<div class="w-full bg-primary/20 rounded-t-sm h-[70%]"></div>
+<div class="w-full bg-primary/20 rounded-t-sm h-[90%]"></div>
+<div class="w-full bg-primary h-[100%] rounded-t-sm"></div>
+<div class="w-full bg-primary/20 rounded-t-sm h-[65%]"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Reviewers Table Section -->
+<section class="rounded-[24px] glass-panel border border-slate-200 shadow-sm overflow-hidden text-right">
+<div class="p-6 border-b border-outline-variant/20 flex justify-between items-center">
+<div>
+<h3 class="font-headline-lg text-title-md text-on-surface">المراجعون النشطون</h3>
+<p class="text-on-surface-variant text-body-md">إدارة الصلاحيات ومراقبة ضغط العمل</p>
+</div>
+<div class="flex space-x-2 space-x-reverse">
+<button class="p-2 rounded-lg border border-outline-variant/30 hover:bg-surface-variant/30 text-on-surface-variant">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+<button class="p-2 rounded-lg border border-outline-variant/30 hover:bg-surface-variant/30 text-on-surface-variant">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-right border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50 text-outline uppercase text-[11px] font-bold tracking-widest">
+<th class="px-6 py-4">المراجع</th>
+<th class="px-6 py-4">الحالة</th>
+<th class="px-6 py-4">ضغط العمل</th>
+<th class="px-6 py-4">الأداء</th>
+<th class="px-6 py-4 text-left">الإجراءات</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20">
+<!-- Row 1 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center space-x-4 space-x-reverse">
+<div class="relative">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-high border-2 border-white shadow-sm">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtf2lrUIbkln7eo4bpew22ZoYRHxoG0VJ1BN06U6npWwHKWGgfczU4RCcuH0xJhjuYowz9TSpwKY5j_Ddg--T6tvC4q4h23IYplDdiMQ7XJYGyz1OjKl4hS6xOc4SMU2WHZz6jlgzhxrO5valEafE6fXKXa_9Bx-si2Ifqlz0ZJPo1obSp8gE4i9YSjd3l8YF5hh4g36i0A-UHm9-U5caKiWH8VwpC9q4Bk-XtVcVzt563rh90zCBeRTotHIXqK-nltCuK99hwhduE"/>
+</div>
+<div class="absolute -bottom-1 -left-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white"></div>
+</div>
+<div>
+<p class="font-bold text-on-surface">سارة ميتشل</p>
+<p class="text-outline text-label-sm font-label-sm">sarah.m@odoo-logistics.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-label-sm font-label-sm">نشط</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="font-mono-data text-mono-data text-on-surface">١٢ في الانتظار</span>
+<div class="w-24 h-1.5 bg-surface-container-high rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-primary w-[75%] rounded-full"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center space-x-2 space-x-reverse">
+<span class="material-symbols-outlined text-emerald-500 text-[18px]">verified</span>
+<span class="font-bold text-on-surface">٩٤٪</span>
+<span class="text-outline text-label-sm">دقة</span>
+</div>
+</td>
+<td class="px-6 py-5 text-left">
+<div class="flex justify-start space-x-2 space-x-reverse opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-primary hover:bg-primary/10 rounded-lg transition-colors" title="تعديل">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 text-error hover:bg-error/10 rounded-lg transition-colors" title="إيقاف">
+<span class="material-symbols-outlined text-[20px]">block</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center space-x-4 space-x-reverse">
+<div class="relative">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-high border-2 border-white shadow-sm">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGsa703pFunxLMLL5Wm3UZor0w_d1sY8JmjIMsKq77Y93P9LLSm1E1Y1p55XGJsWBQaaiAkuRwQq1vNeUub2CDNtMF3DoskI0ypcjXPeogB-bVhjIYqRJTCoiEcl4E7WyzXpLdx88pDm5hxDIbm3h4Gau6wxtDLz-sfiMm7OkjqmUiqINcCFb_RBR4osgM0RSxh4yENdKyyYa6AfQM_qKfbfq3I3SBWtGFu9hX06bscqdgaII2Yc-pcCBEn8EJgyB5qflhZrmRi-Jn"/>
+</div>
+<div class="absolute -bottom-1 -left-1 w-4 h-4 rounded-full bg-amber-500 border-2 border-white"></div>
+</div>
+<div>
+<p class="font-bold text-on-surface">ديفيد تشين</p>
+<p class="text-outline text-label-sm font-label-sm">d.chen@odoo-logistics.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-label-sm font-label-sm">غير متواجد</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="font-mono-data text-mono-data text-on-surface">٢ في الانتظار</span>
+<div class="w-24 h-1.5 bg-surface-container-high rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-primary w-[15%] rounded-full"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center space-x-2 space-x-reverse">
+<span class="material-symbols-outlined text-primary text-[18px]">verified</span>
+<span class="font-bold text-on-surface">٨٨٪</span>
+<span class="text-outline text-label-sm">دقة</span>
+</div>
+</td>
+<td class="px-6 py-5 text-left">
+<div class="flex justify-start space-x-2 space-x-reverse opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-primary hover:bg-primary/10 rounded-lg transition-colors" title="تعديل">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 text-error hover:bg-error/10 rounded-lg transition-colors" title="إيقاف">
+<span class="material-symbols-outlined text-[20px]">block</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center space-x-4 space-x-reverse">
+<div class="relative">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-high border-2 border-white shadow-sm">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBB73mm-dTT0lLZwPTIZQridYpyUK4cycgdXM9XXWnaZ8DkentqA7vHON83FknOPg1s7q-BzorUykgPH26hV-FifwxrndiEiSQ3kNwkJ2aoVjDMdMGGaSLAxUNy4Ot-aft0UPkO274aWYErzOibHw0e3Kffneu1FN4yJhSw6dYHX_jNNj_PyoPvbwFqi60m3YelLAV70QdITsmkYWhvfICw-S8nwI4XAY5-vOQ_OOCqZivuD446566ULXs8XWV4deGslWl7cDCzXCWn"/>
+</div>
+<div class="absolute -bottom-1 -left-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white"></div>
+</div>
+<div>
+<p class="font-bold text-on-surface">جيمس ويلسون</p>
+<p class="text-outline text-label-sm font-label-sm">j.wilson@odoo-logistics.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-label-sm font-label-sm">نشط</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="font-mono-data text-mono-data text-on-surface">١٨ في الانتظار</span>
+<div class="w-24 h-1.5 bg-surface-container-high rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-error w-[95%] rounded-full"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center space-x-2 space-x-reverse">
+<span class="material-symbols-outlined text-error text-[18px]">warning</span>
+<span class="font-bold text-on-surface">٧٦٪</span>
+<span class="text-outline text-label-sm">دقة</span>
+</div>
+</td>
+<td class="px-6 py-5 text-left">
+<div class="flex justify-start space-x-2 space-x-reverse opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-primary hover:bg-primary/10 rounded-lg transition-colors" title="تعديل">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 text-error hover:bg-error/10 rounded-lg transition-colors" title="إيقاف">
+<span class="material-symbols-outlined text-[20px]">block</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center space-x-4 space-x-reverse">
+<div class="relative">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-high border-2 border-white shadow-sm">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwwtryDkMvinKzO0pJ_k5JofYKZ-Rar1c1ktJ4p4r4AONI1n1APtyC4hA5EmY7TwhZLQJeeeJLbgZJj5DfZ-nw7Inrx4odeMwZQ5339lBQU6pdbh8TSqjExp1dJbZQINJSM-BRsq_zuCNcTyAV_-55e1C0NpRnwBRjFN-yZKWZ-8yjPzx11Smd45bPfIMOhGSjveINpr2Zsy4wpnjlYrZK1qVoK0C28ZgpacYws4iOi7GpFg_chZ70JkaiF3ENgfhP6-_uPMBcieoS"/>
+</div>
+<div class="absolute -bottom-1 -left-1 w-4 h-4 rounded-full bg-slate-300 border-2 border-white"></div>
+</div>
+<div>
+<p class="font-bold text-on-surface">إيلينا رودريغيز</p>
+<p class="text-outline text-label-sm font-label-sm">e.rod@odoo-logistics.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="bg-surface-container-highest text-outline px-3 py-1 rounded-full text-label-sm font-label-sm">غير متصل</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="font-mono-data text-mono-data text-on-surface">٠ في الانتظار</span>
+<div class="w-24 h-1.5 bg-surface-container-high rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-primary w-[0%] rounded-full"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center space-x-2 space-x-reverse">
+<span class="material-symbols-outlined text-emerald-500 text-[18px]">verified</span>
+<span class="font-bold text-on-surface">٩٨٪</span>
+<span class="text-outline text-label-sm">دقة</span>
+</div>
+</td>
+<td class="px-6 py-5 text-left">
+<div class="flex justify-start space-x-2 space-x-reverse opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-primary hover:bg-primary/10 rounded-lg transition-colors" title="تعديل">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 text-error hover:bg-error/10 rounded-lg transition-colors" title="إيقاف">
+<span class="material-symbols-outlined text-[20px]">block</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-6 border-t border-outline-variant/20 flex justify-between items-center text-label-sm font-label-sm">
+<p class="text-on-surface-variant">عرض ٤ من أصل ٢٤ مراجعاً</p>
+<div class="flex space-x-1 space-x-reverse">
+<button class="px-3 py-1 rounded border border-outline-variant/30 hover:bg-surface-variant/30 text-on-surface-variant disabled:opacity-30 mirror-rtl" disabled="">Previous</button>
+<button class="px-3 py-1 rounded bg-primary text-on-primary font-bold">١</button>
+<button class="px-3 py-1 rounded border border-outline-variant/30 hover:bg-surface-variant/30 text-on-surface-variant">٢</button>
+<button class="px-3 py-1 rounded border border-outline-variant/30 hover:bg-surface-variant/30 text-on-surface-variant">٣</button>
+<button class="px-3 py-1 rounded border border-outline-variant/30 hover:bg-surface-variant/30 text-on-surface-variant mirror-rtl">Next</button>
+</div>
+</div>
+</section>
+<!-- Bottom Dashboard Row -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Efficiency Trend -->
+<div class="p-6 rounded-[24px] glass-panel border border-slate-200 shadow-sm text-right">
+<h3 class="font-bold text-title-md text-on-surface mb-6">اتجاه الكفاءة</h3>
+<div class="h-48 flex items-end justify-between space-x-2 space-x-reverse px-2">
+<div class="flex flex-col items-center flex-1 space-y-2">
+<div class="w-full bg-primary/10 rounded-md h-16 group relative cursor-pointer">
+<div class="absolute inset-0 bg-primary/40 h-1/2 bottom-0 rounded-b-md"></div>
+<div class="opacity-0 group-hover:opacity-100 absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-2 py-1 rounded text-[10px] whitespace-nowrap transition-opacity">كفاءة ٦٤٪</div>
+</div>
+<span class="text-[10px] font-bold text-outline uppercase tracking-tighter">الاثنين</span>
+</div>
+<div class="flex flex-col items-center flex-1 space-y-2">
+<div class="w-full bg-primary/10 rounded-md h-24 group relative cursor-pointer">
+<div class="absolute inset-0 bg-primary/40 h-2/3 bottom-0 rounded-b-md"></div>
+</div>
+<span class="text-[10px] font-bold text-outline uppercase tracking-tighter">الثلاثاء</span>
+</div>
+<div class="flex flex-col items-center flex-1 space-y-2">
+<div class="w-full bg-primary/10 rounded-md h-32 group relative cursor-pointer">
+<div class="absolute inset-0 bg-primary/40 h-3/4 bottom-0 rounded-b-md"></div>
+</div>
+<span class="text-[10px] font-bold text-outline uppercase tracking-tighter">الأربعاء</span>
+</div>
+<div class="flex flex-col items-center flex-1 space-y-2">
+<div class="w-full bg-primary/10 rounded-md h-40 group relative cursor-pointer">
+<div class="absolute inset-0 bg-primary/40 h-full bottom-0 rounded-b-md shimmer"></div>
+</div>
+<span class="text-[10px] font-bold text-outline uppercase tracking-tighter">الخميس</span>
+</div>
+<div class="flex flex-col items-center flex-1 space-y-2">
+<div class="w-full bg-primary/10 rounded-md h-28 group relative cursor-pointer">
+<div class="absolute inset-0 bg-primary/40 h-1/2 bottom-0 rounded-b-md"></div>
+</div>
+<span class="text-[10px] font-bold text-outline uppercase tracking-tighter">الجمعة</span>
+</div>
+</div>
+</div>
+<!-- Workload Distribution -->
+<div class="p-6 rounded-[24px] glass-panel border border-slate-200 shadow-sm text-right">
+<h3 class="font-bold text-title-md text-on-surface mb-6">صحة قائمة الانتظار</h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-3 space-x-reverse">
+<div class="w-3 h-3 rounded-full bg-emerald-500"></div>
+<span class="text-body-md text-on-surface">مراجعات قياسية</span>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface">٤٢ نشط</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-emerald-500 w-[65%]"></div>
+</div>
+<div class="flex items-center justify-between pt-2">
+<div class="flex items-center space-x-3 space-x-reverse">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="text-body-md text-on-surface">شحن ذو أولوية</span>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface">١٨ نشط</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[30%]"></div>
+</div>
+<div class="flex items-center justify-between pt-2">
+<div class="flex items-center space-x-3 space-x-reverse">
+<div class="w-3 h-3 rounded-full bg-error"></div>
+<span class="text-body-md text-on-surface">تنبيهات الامتثال</span>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface">٥ نشط</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-error w-[5%]"></div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- Micro-interactions Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('table').forEach((table) => {
+                if (table.parentElement && !table.parentElement.classList.contains('table-scroll')) {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'table-scroll';
+                    table.parentNode.insertBefore(wrapper, table);
+                    wrapper.appendChild(table);
+                }
+            });
+
+            // Simple ripple effect on buttons
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(button => {
+                button.addEventListener('mousedown', function(e) {
+                    const rect = this.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    const ripple = document.createElement('span');
+                    ripple.style.position = 'absolute';
+                    ripple.style.width = '20px';
+                    ripple.style.height = '20px';
+                    ripple.style.background = 'rgba(255, 255, 255, 0.3)';
+                    ripple.style.borderRadius = '50%';
+                    ripple.style.left = x + 'px';
+                    ripple.style.top = y + 'px';
+                    ripple.style.transform = 'translate(-50%, -50%) scale(0)';
+                    ripple.style.transition = 'transform 0.4s ease-out, opacity 0.4s ease-out';
+                    ripple.style.pointerEvents = 'none';
+                    
+                    this.style.position = 'relative';
+                    this.style.overflow = 'hidden';
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.style.transform = 'translate(-50%, -50%) scale(20)';
+                        ripple.style.opacity = '0';
+                    }, 10);
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 400);
+                });
+            });
+        });
+    </script>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('aside nav a');
+            const targets = ['code5.html', 'code3.html', 'code3.html', 'code.html', 'code2.html', 'index.html'];
+            navLinks.forEach((link, index) => {
+                if (targets[index]) link.setAttribute('href', targets[index]);
+            });
+        });
+    </script>
+</body></html>
